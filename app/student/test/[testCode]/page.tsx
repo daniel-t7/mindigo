@@ -1,19 +1,21 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { useActiveTestStore } from "@/lib/store";
 import { ProgressBar } from "@/_components/progress-bar";
 import { QuestionRenderer } from "@/_components/question-renderer";
 import { CodeBlock } from "@/_components/ui/code-block";
 import { TestTimer } from "@/_components/test-timer";
 import { Button } from "@/_components/ui/button";
-import { Separator } from "@/_components/ui/separator";
+import { SampleTag } from "@/_components/landing/ui";
 import { toast } from "sonner";
 
 export default function TakeTestPage() {
   const t = useTranslations("student.test");
+  const tHero = useTranslations("landing.hero");
   const { testCode } = useParams<{ testCode: string }>();
   const router = useRouter();
   const session = useActiveTestStore((s) => s.session);
@@ -22,8 +24,10 @@ export default function TakeTestPage() {
   const prevQuestion = useActiveTestStore((s) => s.prevQuestion);
   const endSession = useActiveTestStore((s) => s.endSession);
   const [submitting, setSubmitting] = useState(false);
+  const leavingRef = useRef(false);
 
   useEffect(() => {
+    if (leavingRef.current) return;
     if (!session || session.testCode !== testCode) {
       router.replace("/student/join");
     }
@@ -61,6 +65,7 @@ export default function TakeTestPage() {
         throw new Error(err.error ?? "Failed to submit");
       }
 
+      leavingRef.current = true;
       endSession();
       toast.success(t("toastSubmitted"));
       router.push("/student/results");
@@ -90,6 +95,7 @@ export default function TakeTestPage() {
       // submission attempted, proceed anyway
     }
 
+    leavingRef.current = true;
     endSession();
     toast.error(t("toastTimeUp"));
     router.push("/student/results");
@@ -112,70 +118,77 @@ export default function TakeTestPage() {
   }
 
   return (
-    <div className="mx-auto flex min-h-[calc(100vh-3.5rem)] max-w-6xl flex-col px-4 py-6 sm:px-6">
-      <div className="mb-6 flex items-center justify-between">
-        <div className="text-sm text-muted-foreground">
-          {session.testTitle}
+    <div className="mx-auto flex min-h-[calc(100vh-7rem)] w-full max-w-[1100px] flex-col px-5 py-6 sm:px-6 md:min-h-[calc(100vh-4rem)] lg:px-8 lg:py-8">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <h1 className="truncate text-base font-semibold tracking-[-0.01em] text-landing-ink sm:text-lg">
+            {session.testTitle}
+          </h1>
+          <SampleTag className="shrink-0 font-mono uppercase">
+            {tHero("codeLabel")} {testCode}
+          </SampleTag>
         </div>
         <TestTimer
           startedAt={session.startedAt}
           timeLimitMinutes={session.timeLimitMinutes}
           onExpire={handleExpire}
+          label={tHero("timeLeftLabel")}
         />
       </div>
 
-      <div className="mb-8">
-        <ProgressBar
-          total={total}
-          current={currentIndex}
-          answered={session.answers}
-        />
+      <div className="mb-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-between">
+        <div className="max-w-full overflow-x-auto pb-1">
+          <ProgressBar
+            total={total}
+            current={currentIndex}
+            answered={session.answers}
+          />
+        </div>
+        <p className="shrink-0 font-mono text-[11px] text-landing-muted">
+          {t("answeredCount", { answeredCount, total })}
+        </p>
       </div>
 
-      <div className="mb-4 text-center text-sm text-muted-foreground">
-        {t("answeredCount", { answeredCount, total })}
-      </div>
-
-      <div className="flex flex-1 gap-8">
-        <div className="w-1/2">
-          <div className="sticky top-20 space-y-4">
-            <div className="rounded-2xl border bg-card p-6">
-              <div className="mb-2 flex items-center justify-between">
-                <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                  {t("questionLabel", { n: currentIndex + 1, total })}
-                </span>
-                <span className="text-xs font-medium text-muted-foreground">
-                  {t("pts", { count: currentQuestion?.points ?? 1 })}
-                </span>
-              </div>
-              <h2 className="text-lg font-semibold leading-relaxed">
-                {currentQuestion?.text}
-              </h2>
+      <div className="grid flex-1 items-start gap-4 lg:grid-cols-2 lg:gap-7">
+        <div className="min-w-0 space-y-4 lg:sticky lg:top-24">
+          <div className="rounded-2xl border border-landing-line bg-landing-paper p-5 shadow-[0_24px_60px_-46px_rgba(7,38,46,0.45)] sm:p-6">
+            <div className="mb-3 flex items-center justify-between gap-4 border-b border-landing-line pb-3">
+              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-landing-muted">
+                {t("questionLabel", { n: currentIndex + 1, total })}
+              </span>
+              <span className="font-mono text-[11px] font-medium text-landing-accent">
+                {t("pts", { count: currentQuestion?.points ?? 1 })}
+              </span>
             </div>
-            {currentQuestion?.imageUrl && (
-              <div className="overflow-hidden rounded-2xl border bg-card">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={currentQuestion.imageUrl}
-                  alt="Question illustration"
-                  className="w-full object-contain"
-                />
-              </div>
-            )}
-            {currentQuestion?.codeBlock && (
-              <CodeBlock
-                language={currentQuestion.codeBlock.language}
-                code={currentQuestion.codeBlock.code}
-              />
-            )}
+            <h2 className="text-lg font-semibold leading-snug tracking-[-0.01em] text-landing-ink sm:text-xl">
+              {currentQuestion?.text}
+            </h2>
           </div>
+
+          {currentQuestion?.imageUrl && (
+            <div className="overflow-hidden rounded-2xl border border-landing-line bg-landing-paper">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={currentQuestion.imageUrl}
+                alt="Question illustration"
+                className="max-h-[320px] w-full object-contain"
+              />
+            </div>
+          )}
+
+          {currentQuestion?.codeBlock && (
+            <CodeBlock
+              language={currentQuestion.codeBlock.language}
+              code={currentQuestion.codeBlock.code}
+            />
+          )}
         </div>
 
-        <div className="flex w-1/2 flex-col">
-          <div className="rounded-2xl border bg-card p-6">
-            <div className="mb-4 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+        <div className="min-w-0">
+          <div className="rounded-2xl border border-landing-line bg-landing-paper p-5 shadow-[0_24px_60px_-46px_rgba(7,38,46,0.45)] sm:p-6">
+            <p className="mb-4 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-landing-muted">
               {t("yourAnswer")}
-            </div>
+            </p>
             {currentQuestion && (
               <QuestionRenderer
                 question={currentQuestion}
@@ -187,26 +200,28 @@ export default function TakeTestPage() {
         </div>
       </div>
 
-      <Separator className="my-6" />
-
-      <div className="flex items-center justify-between">
+      <div className="mt-6 flex items-center justify-between gap-3 border-t border-landing-line pt-5">
         <Button
           variant="outline"
+          size="lg"
           onClick={prevQuestion}
           disabled={isFirst}
         >
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           {t("previous")}
         </Button>
 
-        <div className="flex gap-2">
-          {!isLast ? (
-            <Button onClick={nextQuestion}>{t("next")}</Button>
-          ) : (
-            <Button onClick={handleSubmit} disabled={submitting}>
-              {submitting ? t("submitting") : t("submitTest")}
-            </Button>
-          )}
-        </div>
+        {!isLast ? (
+          <Button size="lg" onClick={nextQuestion}>
+            {t("next")}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Button>
+        ) : (
+          <Button size="lg" onClick={handleSubmit} disabled={submitting}>
+            <Check className="h-4 w-4" aria-hidden="true" />
+            {submitting ? t("submitting") : t("submitTest")}
+          </Button>
+        )}
       </div>
     </div>
   );

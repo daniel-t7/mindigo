@@ -35,8 +35,14 @@ export interface ActiveTestSession {
   studentName: string;
 }
 
+export interface LastTestResult {
+  testCode: string;
+  studentName: string;
+}
+
 interface ActiveTestStore {
   session: ActiveTestSession | null;
+  lastResult: LastTestResult | null;
   startSession: (test: {
     code: string;
     title: string;
@@ -53,8 +59,10 @@ export const useActiveTestStore = create<ActiveTestStore>()(
   persist(
     (set, get) => ({
       session: null,
+      lastResult: null,
       startSession: (test, studentName) => {
         set({
+          lastResult: null,
           session: {
             testCode: test.code,
             testTitle: test.title,
@@ -91,7 +99,15 @@ export const useActiveTestStore = create<ActiveTestStore>()(
         if (prev < 0) return;
         set({ session: { ...session, currentQuestionIndex: prev } });
       },
-      endSession: () => set({ session: null }),
+      endSession: () => {
+        const session = get().session;
+        set({
+          session: null,
+          lastResult: session
+            ? { testCode: session.testCode, studentName: session.studentName }
+            : get().lastResult,
+        });
+      },
     }),
     { name: "mindigo-active-test" },
   ),

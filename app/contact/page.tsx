@@ -1,35 +1,28 @@
-"use client"
+"use client";
 
-import { LandingLayout } from "@/_components/landing/landing-layout";
-import { LandingHeader } from "@/_components/landing/header";
-import { Footer } from "@/_components/landing/footer";
 import { useTranslations } from "next-intl";
 import { Mail } from "lucide-react";
+import { StaticPage } from "@/_components/landing/static-page";
 
 export default function ContactPage() {
   const titleT = useTranslations("landing.footer");
   const t = useTranslations("landing.pages.contact");
 
   return (
-    <LandingLayout>
-      <LandingHeader />
-      <section className="flex w-full flex-col items-center px-6 py-24">
-        <div className="max-w-3xl">
-          <h1 className="mb-8 text-4xl font-bold tracking-tight">{titleT("companyItems.0")}</h1>
+    <StaticPage title={titleT("companyItems.0")}>
+      <p className="max-w-[52ch] text-xl leading-[1.55] text-landing-ink sm:text-[1.35rem]">
+        {t("description")}
+      </p>
 
-          <div className="space-y-6 text-muted-foreground leading-relaxed">
-            <p>{t("description")}</p>
-            <a
-              href="mailto:hello@mindigo.app"
-              className="inline-flex items-center gap-2 text-foreground underline underline-offset-4"
-            >
-              <Mail className="h-4 w-4" />
-              {t("email")}
-            </a>
-          </div>
-        </div>
-      </section>
-      <Footer />
-    </LandingLayout>
+      <a
+        href={`mailto:${t("email")}`}
+        className="mt-8 inline-flex items-center gap-3 rounded-2xl border border-landing-line bg-landing-paper px-4 py-3.5 text-base font-medium text-landing-ink shadow-[0_22px_55px_-44px_rgba(7,38,46,0.45)] transition-colors hover:border-landing-accent/60 hover:bg-landing-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-landing-accent"
+      >
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-landing-field text-landing-accent">
+          <Mail className="h-4 w-4" aria-hidden="true" />
+        </span>
+        {t("email")}
+      </a>
+    </StaticPage>
   );
 }

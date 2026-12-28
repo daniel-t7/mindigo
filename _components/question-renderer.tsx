@@ -12,6 +12,9 @@ interface QuestionRendererProps {
   onChange: (value: string) => void;
 }
 
+const optionRow =
+  "flex items-center gap-3 rounded-xl border border-landing-line bg-landing-paper p-3.5 transition-colors has-[[data-state=checked]]:border-landing-accent has-[[data-state=checked]]:bg-landing-field dark:has-[[data-state=checked]]:bg-landing-accent/10";
+
 export function QuestionRenderer({ question, value, onChange }: QuestionRendererProps) {
   const t = useTranslations("questionRenderer");
 
@@ -19,9 +22,12 @@ export function QuestionRenderer({ question, value, onChange }: QuestionRenderer
     return (
       <RadioGroup value={value} onValueChange={onChange} className="gap-3">
         {question.options.map((option, idx) => (
-          <div key={idx} className="flex items-center gap-3 rounded-lg border p-3 has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-primary/5">
+          <div key={idx} className={optionRow}>
             <RadioGroupItem value={option} id={`q-${question.id}-o-${idx}`} />
-            <Label htmlFor={`q-${question.id}-o-${idx}`} className="flex-1 cursor-pointer text-sm">
+            <Label
+              htmlFor={`q-${question.id}-o-${idx}`}
+              className="flex-1 cursor-pointer text-[15px] font-normal leading-snug text-landing-ink"
+            >
               {option}
             </Label>
           </div>
@@ -38,9 +44,12 @@ export function QuestionRenderer({ question, value, onChange }: QuestionRenderer
     return (
       <RadioGroup value={value} onValueChange={onChange} className="gap-3">
         {options.map((option) => (
-          <div key={option.value} className="flex items-center gap-3 rounded-lg border p-3 has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-primary/5">
+          <div key={option.value} className={optionRow}>
             <RadioGroupItem value={option.value} id={`q-${question.id}-tf-${option.value}`} />
-            <Label htmlFor={`q-${question.id}-tf-${option.value}`} className="flex-1 cursor-pointer text-sm">
+            <Label
+              htmlFor={`q-${question.id}-tf-${option.value}`}
+              className="flex-1 cursor-pointer text-[15px] font-normal leading-snug text-landing-ink"
+            >
               {option.label}
             </Label>
           </div>
@@ -54,7 +63,7 @@ export function QuestionRenderer({ question, value, onChange }: QuestionRenderer
       value={value}
       onChange={(e) => onChange(e.target.value)}
       placeholder={t("placeholder")}
-      className="min-h-[120px] resize-y"
+      className="min-h-[140px] resize-y"
     />
   );
 }

@@ -522,7 +522,7 @@
       "emptyTitle": "Все още няма тестове",
       "emptyDescription": "Създайте първия си тест, за да започнете.",
       "code": "Код: {code}",
-      "questions": "{count} въпроса",
+      "questions": "{count, plural, one {# въпрос} other {# въпроса}}",
       "questions_plural": "{count} въпроса",
       "timeLimit": "{minutes} мин време",
       "results": "Резултати",
@@ -652,7 +652,7 @@
       "studentAnswer": "Отговор на ученика: {answer}",
       "noAnswer": "(няма отговор)",
       "correctAnswer": "Верен отговор: {answer}",
-      "submissions": "{count} предаване",
+      "submissions": "{count, plural, one {# предаване} other {# предавания}}",
       "submissions_plural": "{count} предавания"
     }
   },
@@ -660,6 +660,12 @@
     "true": "Вярно",
     "false": "Грешно",
     "placeholder": "Напишете отговора си тук..."
+  },
+  "settings": {
+    "languageTitle": "Език",
+    "languageDescription": "Изберете предпочитан език за интерфейса.",
+    "languageLabel": "Език",
+    "profileNote": "Управлението на профила е достъпно от менюто на потребителя."
   },
   "common": {
     "loading": "Зареждане..."

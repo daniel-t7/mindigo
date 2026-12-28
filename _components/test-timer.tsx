@@ -1,17 +1,22 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
+import { Clock } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface TestTimerProps {
   startedAt: string;
   timeLimitMinutes: number;
   onExpire: () => void;
+  label?: string;
 }
 
-export function TestTimer({ startedAt, timeLimitMinutes, onExpire }: TestTimerProps) {
+export function TestTimer({ startedAt, timeLimitMinutes, onExpire, label }: TestTimerProps) {
   const onExpireRef = useRef(onExpire);
-  onExpireRef.current = onExpire;
+
+  useEffect(() => {
+    onExpireRef.current = onExpire;
+  }, [onExpire]);
 
   const calcRemaining = useCallback(() => {
     const start = new Date(startedAt).getTime();
@@ -39,15 +44,21 @@ export function TestTimer({ startedAt, timeLimitMinutes, onExpire }: TestTimerPr
   const isLow = remaining < 60;
 
   return (
-    <div
-      className={cn(
-        "rounded-lg border px-3 py-1.5 text-sm font-medium tabular-nums",
-        isLow
-          ? "border-destructive/50 bg-destructive/10 text-destructive animate-pulse"
-          : "border-border text-foreground",
-      )}
-    >
-      {String(minutes).padStart(2, "0")}:{String(seconds).padStart(2, "0")}
+    <div className="flex items-center gap-2">
+      {label ? (
+        <span className="hidden font-mono text-[11px] text-landing-muted sm:inline">{label}</span>
+      ) : null}
+      <span
+        className={cn(
+          "inline-flex h-9 items-center gap-2 rounded-full border bg-landing-paper px-3.5 font-mono text-sm font-semibold tabular-nums text-landing-ink",
+          isLow
+            ? "motion-safe:animate-pulse border-[#b3473d]/45 bg-[#b3473d]/10 text-[#b3473d] dark:text-[#ff9b8f]"
+            : "border-landing-line",
+        )}
+      >
+        <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+        {String(minutes).padStart(2, "0")}:{String(seconds).padStart(2, "0")}
+      </span>
     </div>
   );
 }

@@ -477,7 +477,7 @@
     "test": {
       "answeredCount": "{answeredCount} of {total} answered",
       "questionLabel": "Question {n} of {total}",
-      "pts": "{count} pt",
+      "pts": "{count, plural, one {# pt} other {# pts}}",
       "pts_plural": "{count} pts",
       "yourAnswer": "Your Answer",
       "previous": "Previous",
@@ -504,7 +504,7 @@
       "needsImprovement": "Needs Improvement",
       "answerReview": "Answer Review",
       "questionLabel": "Q{n}: {text}",
-      "pts": "{count} pt",
+      "pts": "{count, plural, one {# pt} other {# pts}}",
       "pts_plural": "{count} pts",
       "correct": "Correct",
       "incorrect": "Incorrect",
@@ -522,7 +522,7 @@
       "emptyTitle": "No tests yet",
       "emptyDescription": "Create your first test to get started.",
       "code": "Code: {code}",
-      "questions": "{count} questions",
+      "questions": "{count, plural, one {# question} other {# questions}}",
       "questions_plural": "{count} questions",
       "timeLimit": "{minutes} min time limit",
       "results": "Results",
@@ -645,14 +645,14 @@
       "grade": "Grade: {grade}",
       "answerBreakdown": "Answer Breakdown",
       "questionLabel": "Q{n}: {text}",
-      "pts": "{count} pt",
+      "pts": "{count, plural, one {# pt} other {# pts}}",
       "pts_plural": "{count} pts",
       "correct": "Correct",
       "incorrect": "Incorrect",
       "studentAnswer": "Student answer: {answer}",
       "noAnswer": "(no answer)",
       "correctAnswer": "Correct answer: {answer}",
-      "submissions": "{count} submission",
+      "submissions": "{count, plural, one {# submission} other {# submissions}}",
       "submissions_plural": "{count} submissions"
     }
   },
@@ -660,6 +660,12 @@
     "true": "True",
     "false": "False",
     "placeholder": "Type your answer here..."
+  },
+  "settings": {
+    "languageTitle": "Language",
+    "languageDescription": "Choose your preferred language for the interface.",
+    "languageLabel": "Language",
+    "profileNote": "Profile management is available through the user menu."
   },
   "common": {
     "loading": "Loading..."
