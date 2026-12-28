@@ -52,6 +52,22 @@
   --color-scooter-950: #0b3341;
   --color-accent-brand: var(--accent-brand);
   --color-accent-brand-foreground: var(--accent-brand-foreground);
+  --color-landing: var(--landing-bg);
+  --color-landing-surface: var(--landing-surface);
+  --color-landing-paper: var(--landing-paper);
+  --color-landing-ink: var(--landing-ink);
+  --color-landing-muted: var(--landing-muted);
+  --color-landing-line: var(--landing-line);
+  --color-landing-field: var(--landing-field);
+  --color-landing-accent: var(--landing-accent);
+  --color-landing-accent-hover: var(--landing-accent-hover);
+  --color-landing-accent-ink: var(--landing-accent-ink);
+  --color-landing-highlight: var(--landing-highlight);
+  --color-landing-dark: var(--landing-dark);
+  --color-landing-dark-2: var(--landing-dark-2);
+  --color-landing-on-dark: var(--landing-on-dark);
+  --color-landing-on-dark-accent: var(--landing-on-dark-accent);
+  --color-landing-on-dark-accent-ink: var(--landing-on-dark-accent-ink);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -96,6 +112,24 @@
   --foreground: oklch(0.141 0.005 285.823);
   --accent-brand: #157289;
   --accent-brand-foreground: #ffffff;
+
+  /* landing page palette */
+  --landing-bg: #fbfdfd;
+  --landing-surface: #eef5f6;
+  --landing-paper: #ffffff;
+  --landing-ink: #0b2830;
+  --landing-muted: #4d6870;
+  --landing-line: #d6e4e7;
+  --landing-field: #d9f2f6;
+  --landing-accent: #0f7f97;
+  --landing-accent-hover: #0b667a;
+  --landing-accent-ink: #ffffff;
+  --landing-highlight: #b6edf4;
+  --landing-dark: #07262e;
+  --landing-dark-2: #0d3945;
+  --landing-on-dark: #e9f7f9;
+  --landing-on-dark-accent: #6fe4f1;
+  --landing-on-dark-accent-ink: #05222a;
 }
 
 .dark {
@@ -132,6 +166,42 @@
   --sidebar-ring: oklch(0.55 0.02 265);
   --accent-brand: #6fe4f1;
   --accent-brand-foreground: #0b3341;
+
+  /* landing page palette */
+  --landing-bg: #071a20;
+  --landing-surface: #0b242c;
+  --landing-paper: #0e2b34;
+  --landing-ink: #e7f4f6;
+  --landing-muted: #9cb8c0;
+  --landing-line: #1c3d47;
+  --landing-field: #0c2a34;
+  --landing-accent: #6fe4f1;
+  --landing-accent-hover: #9beef8;
+  --landing-accent-ink: #05222a;
+  --landing-highlight: #104e5c;
+  --landing-dark: #04161b;
+  --landing-dark-2: #0a2e39;
+  --landing-on-dark: #e9f7f9;
+  --landing-on-dark-accent: #6fe4f1;
+  --landing-on-dark-accent-ink: #05222a;
+}
+
+.landing-marker {
+  background-image: linear-gradient(
+    to bottom,
+    transparent 56%,
+    var(--landing-highlight) 56%,
+    var(--landing-highlight) 93%,
+    transparent 93%
+  );
+  padding-inline: 0.08em;
+  margin-inline: -0.08em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 @layer base {

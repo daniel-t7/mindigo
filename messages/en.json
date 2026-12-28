@@ -7,36 +7,272 @@
     "header": {
       "siteName": "mindigo",
       "home": "Home",
-      "findTests": "Find Tests",
-      "testimonials": "Testimonials",
+      "howItWorks": "How it works",
+      "findTests": "Find tests",
+      "pricing": "Pricing",
+      "testimonials": "Reviews",
       "dashboard": "Dashboard",
-      "signIn": "Sign In",
-      "getStarted": "Get Started"
+      "signIn": "Sign in",
+      "getStarted": "Create a test"
+    },
+    "language": {
+      "switch": "Switch language to {language}",
+      "en": "English",
+      "bg": "Български"
     },
     "hero": {
-      "badge": "Built for computer science educators",
-      "heading1": "Create, share, and grade",
-      "heading2": "online tests effortlessly",
-      "subtitle": "mindigo lets teachers build custom tests with code blocks, images, and point-based grading. Students join with a code — no account needed.",
-      "createTest": "Create a Test",
-      "takeTest": "Take a Test"
+      "heading1": "Create a test.",
+      "heading2": "Share a code.",
+      "heading3": "See the results.",
+      "subtitle": "mindigo is a test platform for computer science classes: code blocks, images and point-based grading. Students join with a code and their name — no account needed.",
+      "createTest": "Create a test",
+      "takeTest": "Take a test",
+      "sampleLabel": "Example",
+      "testTitle": "Python basics",
+      "codeLabel": "Code",
+      "questionProgress": "Question {n} of {total}",
+      "timeLeftLabel": "Time left",
+      "time": "14:52",
+      "question": "What will the code print?",
+      "points": "{count} pts",
+      "options": [
+        "Hello, Ани",
+        "Hello, name",
+        "Ани",
+        "None"
+      ],
+      "correctFeedback": "Correct! greet(\"Ани\") returns \"Hello, Ани\".",
+      "wrongFeedback": "Not quite. greet(\"Ани\") returns \"Hello, Ани\".",
+      "demoCaption": "Sample question from a mindigo test."
     },
-    "clients": {
-      "heading": "Trusted by educators at",
-      "schools": [
-        "Romain Rolland Foreign Language High School",
-        "Romain Rolland Foreign Language High School",
-        "Romain Rolland Foreign Language High School"
+    "howItWorks": {
+      "heading": "From question to grade",
+      "lead": "Four steps and one test code. The same test — K7M2QF — travels from your editor, to the student's screen, and into the results.",
+      "steps": [
+        {
+          "title": "Create a test",
+          "text": "Add questions with code blocks, images, multiple choice, true/false or open answers. Set points, a time limit and grade thresholds.",
+          "chip": "Code · Image · Points"
+        },
+        {
+          "title": "Share the code",
+          "text": "Every test gets its own code. Students enter it with their name — no sign-up required.",
+          "chip": "Code K7M2QF"
+        },
+        {
+          "title": "Students take the test",
+          "text": "A clean, distraction-free interface on any device. The timer runs, and the test submits automatically when time is up.",
+          "chip": "Time left 14:52"
+        },
+        {
+          "title": "Review the results",
+          "text": "See every answer, the point breakdown and the grade calculated automatically from your thresholds.",
+          "chip": "Grade A · 15/15"
+        }
+      ]
+    },
+    "questionTypes": {
+      "heading": "Every question type on one clean screen",
+      "lead": "Build questions the way you teach: code blocks for programming tasks, images for diagrams, and clear answer fields. Every question carries its own point value.",
+      "questionLabel": "Question {n} of {total}",
+      "points": "{count} pts",
+      "openPlaceholder": "Type your answer here...",
+      "modelLabel": "Model answer (visible to you only)",
+      "frameNote": "This is how the question looks to the student.",
+      "items": [
+        {
+          "id": "code",
+          "tab": "Code block",
+          "summary": "Syntax-highlighted code in the language you teach.",
+          "question": "What will the function return for count_evens([1, 2, 3, 4])?",
+          "code": "def count_evens(nums):\n    return sum(\n        n % 2 == 0\n        for n in nums\n    )",
+          "options": [
+            "1",
+            "2",
+            "4",
+            "Error"
+          ],
+          "selected": 1
+        },
+        {
+          "id": "multiple-choice",
+          "tab": "Multiple choice",
+          "summary": "As many options as you need, with one correct answer.",
+          "question": "Which data structure works on a “last in, first out” basis?",
+          "options": [
+            "Queue",
+            "Stack",
+            "List",
+            "Dictionary"
+          ],
+          "selected": 1
+        },
+        {
+          "id": "true-false",
+          "tab": "True / False",
+          "summary": "A quick check of understanding in one click.",
+          "question": "In Python, lists are immutable.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "selected": 1
+        },
+        {
+          "id": "open-answer",
+          "tab": "Open answer",
+          "summary": "Students write freely, and you grade against your model answer.",
+          "question": "Explain the difference between == and is in Python.",
+          "modelAnswer": "== compares values, while is checks whether both names refer to the same object."
+        }
+      ]
+    },
+    "results": {
+      "heading": "Results arrive with the grade already calculated",
+      "lead": "Set grade thresholds in the test formula. After every submission you see the score, the breakdown by question and each student's grade.",
+      "sampleLabel": "Sample data",
+      "testTitle": "Python basics",
+      "codeLabel": "Code",
+      "code": "K7M2QF",
+      "minutes": "15 min",
+      "thresholdsLabel": "Grade thresholds",
+      "thresholds": "A ≥ 13 · B ≥ 10 · C ≥ 7",
+      "studentsLabel": "Submissions",
+      "breakdownLabel": "Answer breakdown",
+      "pointsUnit": "pts",
+      "totalLabel": "Total",
+      "gradeLabel": "Grade",
+      "correct": "Correct",
+      "incorrect": "Incorrect",
+      "questions": [
+        {
+          "label": "Question 1",
+          "type": "Multiple choice",
+          "points": 2
+        },
+        {
+          "label": "Question 2",
+          "type": "Code block",
+          "points": 3
+        },
+        {
+          "label": "Question 3",
+          "type": "True / False",
+          "points": 2
+        },
+        {
+          "label": "Question 4",
+          "type": "Open answer",
+          "points": 4
+        },
+        {
+          "label": "Question 5",
+          "type": "Code block",
+          "points": 4
+        }
+      ],
+      "students": [
+        {
+          "name": "Ani Ivanova",
+          "correct": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "name": "Viktor Stoyanov",
+          "correct": [
+            true,
+            true,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "name": "Gabriela Dimitrova",
+          "correct": [
+            true,
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "name": "Boris Petrov",
+          "correct": [
+            true,
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "name": "Denis Kolev",
+          "correct": [
+            false,
+            true,
+            true,
+            false,
+            true
+          ]
+        }
       ]
     },
     "testsSearch": {
-      "heading": "Find a Test",
+      "heading": "Find a test",
       "description": "Search publicly available tests by title or code.",
       "placeholder": "Search by test title or code...",
       "noResults": "No public tests found for \"{query}\"",
       "code": "Code",
       "min": "min",
-      "joinTest": "Join Test"
+      "joinTest": "Join test"
+    },
+    "studentJoin": {
+      "heading1": "Students join with a code.",
+      "heading2": "No account.",
+      "lead": "They open the join page, enter the test code and their name, and start. The same interface works on a phone, tablet or computer.",
+      "action": "Take a test",
+      "points": [
+        "No sign-up or password",
+        "The test submits automatically when time runs out",
+        "Answers and results right after submitting"
+      ],
+      "mock": {
+        "title": "Join a test",
+        "codeLabel": "Test code",
+        "nameLabel": "Your name",
+        "namePlaceholder": "Full name",
+        "start": "Start test",
+        "caption": "Example join screen"
+      }
+    },
+    "pricing": {
+      "heading": "Free for teachers.",
+      "lead": "Create unlimited tests with code blocks, images and point-based grading. Pro features are on the way.",
+      "price": "$0",
+      "priceNote": "Free plan · unlimited tests",
+      "link": "See all pricing",
+      "freeTitle": "Free",
+      "freeItems": [
+        "Create unlimited tests",
+        "Up to 30 students per test",
+        "Code blocks & image support",
+        "Basic grading"
+      ],
+      "proTitle": "Pro",
+      "proBadge": "Coming soon",
+      "proItems": [
+        "Unlimited students",
+        "Advanced analytics",
+        "Custom branding",
+        "Priority support"
+      ]
     },
     "testimonials": {
       "heading": "Loved by educators",
@@ -69,11 +305,62 @@
         }
       ]
     },
+    "faq": {
+      "heading": "Frequently asked questions",
+      "lead": "Answers to what teachers ask before their first test.",
+      "contactPrompt": "Still have a question?",
+      "contactLink": "Get in touch",
+      "items": [
+        {
+          "question": "Do students need an account?",
+          "answer": "No. They enter the test code and their name and start right away — no sign-up or password."
+        },
+        {
+          "question": "What question types can I create?",
+          "answer": "Multiple choice, true/false and open answers, with code blocks and images. Every question has its own point value."
+        },
+        {
+          "question": "How are grades calculated?",
+          "answer": "In the test formula you set thresholds — the minimum points for each grade. mindigo calculates the grade automatically for every submission."
+        },
+        {
+          "question": "How much does mindigo cost?",
+          "answer": "The free plan includes unlimited tests, up to 30 students per test, code blocks, images and basic grading. Pro is coming soon."
+        },
+        {
+          "question": "Is there a time limit?",
+          "answer": "You set a time limit for every test. When time runs out, the test is submitted automatically."
+        },
+        {
+          "question": "Can students find the test themselves?",
+          "answer": "If you make the test public, it can be found by title or code in the search on the home page. Otherwise students join with the code you give them."
+        }
+      ]
+    },
+    "closing": {
+      "heading": "Create your first test.",
+      "lead": "Free for teachers. Students join with a code — no account needed.",
+      "create": "Create a test",
+      "take": "Take a test",
+      "signInPrompt": "Already have an account?",
+      "signIn": "Sign in"
+    },
     "footer": {
       "product": "Product",
-      "productItems": ["How it Works", "Pricing", "About"],
+      "productItems": [
+        "How it Works",
+        "Pricing",
+        "About"
+      ],
       "company": "Company",
-      "companyItems": ["Contact", "Terms", "Privacy"],
+      "companyItems": [
+        "Contact",
+        "Terms",
+        "Privacy"
+      ],
+      "contact": "Contact",
+      "email": "hello@mindigo.app",
+      "tagline": "Online testing platform for teachers and students.",
       "made": "Made",
       "by": "by",
       "author": "Daniel Todorov"
